@@ -28,20 +28,6 @@ def home(request: Request):
     )
 
 
-@app.get("/games/arcade")
-def arcade_redirect():
-    return RedirectResponse(url="/games/arcade/", status_code=307)
-
-
-@app.get("/games/arcade/", response_class=HTMLResponse)
-def arcade(request: Request):
-    return templates.TemplateResponse(
-        request,
-        "arcade.html",
-        {"app_name": APP_NAME},
-    )
-
-
 @app.get("/games/lighthouse")
 def lighthouse_redirect():
     return RedirectResponse(url="/games/lighthouse/", status_code=307)
@@ -68,16 +54,6 @@ def sailing(request: Request):
         "sailing.html",
         {"app_name": APP_NAME},
     )
-
-
-@app.get("/games/pacman")
-def pacman_redirect():
-    return RedirectResponse(url="/games/pacman/", status_code=307)
-
-
-@app.get("/games/pacman/", response_class=HTMLResponse)
-def pacman(request: Request):
-    return templates.TemplateResponse(request, "pacman.html", {"app_name": APP_NAME})
 
 
 @app.get("/blog", response_class=HTMLResponse)
