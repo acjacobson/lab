@@ -1,4 +1,3 @@
-import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -24,117 +23,21 @@ def test_homepage_is_lab_index():
     assert 'href="/static/lab.css"' in response.text
 
 
-def test_homepage_includes_arcade_project_card():
+def test_homepage_no_longer_lists_removed_games():
     response = client.get("/")
     assert response.status_code == 200
-    assert 'href="/games/arcade/"' in response.text
-    assert "Classic Arcade" in response.text
-    assert "Four timeless games in one cabinet" in response.text
+    assert 'href="/games/arcade/"' not in response.text
+    assert 'href="/games/pacman/"' not in response.text
+    assert "Classic Arcade" not in response.text
+    assert "Night Munch" not in response.text
 
 
-def test_arcade_route_renders_a_vintage_cabinet_and_four_game_selector_options():
-    response = client.get("/games/arcade/")
-    assert response.status_code == 200
-    html = response.text
+def test_removed_games_routes_are_gone():
+    for path in ("/games/arcade/", "/games/pacman/", "/games/arcade", "/games/pacman"):
+        assert client.get(path, follow_redirects=False).status_code == 404
+    assert client.get("/static/games/arcade/game.js").status_code == 404
+    assert client.get("/static/games/pacman/game.mjs").status_code == 404
 
-    assert '<main class="arcade-cabinet">' in html
-    assert '<header class="arcade-marquee"' in html
-    assert '<section class="arcade-bezel"' in html
-    assert '<canvas id="game-canvas"' in html
-    assert '<section id="game-selector"' in html
-
-    choices = re.findall(r'<button[^>]+class="game-choice"[^>]*>', html)
-    assert len(choices) == 4
-    for title in ("Block Drop", "Brick Breaker", "Alien Blaster", "Maze Muncher"):
-        assert title in html
-
-    assert '<link rel="stylesheet" href="/static/games/arcade/styles.css">' in html
-    assert '<script type="module" src="/static/games/arcade/game.js"></script>' in html
-
-
-def test_arcade_route_has_accessible_control_panel_actions_and_responsive_styles():
-    response = client.get("/games/arcade/")
-    assert response.status_code == 200
-    html = response.text
-
-    assert '<section class="control-panel" aria-label="Arcade controls">' in html
-    assert 'class="joystick"' in html
-    assert 'aria-label="Directional controls"' in html
-    assert 'id="primary-action"' in html
-    assert 'id="restart-game"' in html
-    assert 'id="selector-home"' in html
-    assert 'id="sound-toggle"' in html
-
-    stylesheet = client.get("/static/games/arcade/styles.css")
-    assert stylesheet.status_code == 200
-    assert ".arcade-cabinet" in stylesheet.text
-    assert ".arcade-marquee" in stylesheet.text
-    assert ".arcade-bezel" in stylesheet.text
-    assert ".control-panel" in stylesheet.text
-    assert "min-height: 44px" in stylesheet.text
-    assert "@media (max-width: 700px)" in stylesheet.text
-
-
-def test_arcade_selector_keeps_all_four_games_reachable_on_small_phones():
-    response = client.get("/games/arcade/")
-    assert response.status_code == 200
-    html = response.text
-    choices = re.findall(r'<button[^>]+class="game-choice"[^>]*>', html)
-
-    assert [
-        game_id
-        for choice in choices
-        for game_id in re.findall(r'data-game="([^"]+)"', choice)
-    ] == [
-        "block-drop",
-        "brick-breaker",
-        "alien-blaster",
-        "maze-muncher",
-    ]
-    assert 'class="game-choice-list" role="group"' in html
-
-    stylesheet = client.get("/static/games/arcade/styles.css").text
-    phone_styles = stylesheet[stylesheet.index("@media (max-width: 430px)"):]
-    assert "grid-template-columns: repeat(2, minmax(0, 1fr));" in phone_styles
-    assert "min-height: 44px" in phone_styles
-    assert "overflow-y: auto" in stylesheet
-
-
-def test_arcade_runtime_hooks_have_one_polite_status_each():
-    response = client.get("/games/arcade/")
-    assert response.status_code == 200
-    html = response.text
-
-    for element_id in ("screen-message", "credit-display", "high-score"):
-        element = re.search(
-            rf"<[a-z]+[^>]+id=\"{element_id}\"[^>]*>",
-            html,
-        )
-        assert element, f"missing runtime hook: {element_id}"
-        attributes = element.group(0)
-        assert 'role="status"' in attributes
-        assert 'aria-live="polite"' in attributes
-        assert 'aria-atomic="true"' in attributes
-
-    assert 'class="arcade-bezel" aria-label="Arcade screen" aria-live' not in html
-    assert html.count('role="status"') == 3
-
-
-def test_arcade_game_choice_focus_indicator_is_distinct_from_selection_state():
-    stylesheet = client.get("/static/games/arcade/styles.css").text
-    focus_start = stylesheet.index(".game-choice:focus-visible")
-    focus_end = stylesheet.index("}", focus_start)
-    focus_rule = stylesheet[focus_start:focus_end]
-
-    assert "outline: 3px solid var(--cyan)" in focus_rule
-    assert "outline-offset: 2px" in focus_rule
-    assert "outline: none" not in focus_rule
-
-
-def test_arcade_route_without_trailing_slash_redirects():
-    response = client.get("/games/arcade", follow_redirects=False)
-    assert response.status_code in (307, 308)
-    assert response.headers["location"] == "/games/arcade/"
 
 
 def test_lighthouse_game_has_dedicated_route_and_assets():
