@@ -23,6 +23,21 @@ cd lab
 
 Open <http://127.0.0.1:8080>.
 
+## Coastwatch
+
+- [Campaign](https://lab.straylantern.com/games/coastwatch/)
+- [Level 1: Dover](https://lab.straylantern.com/games/coastwatch/1)
+- [Level 2: Sea Lion](https://lab.straylantern.com/games/coastwatch/2)
+
+The numbered links redirect to the standalone game's start screens. `?level=1`
+and `?level=2` also work. Tap Scramble to start play and enable sound.
+
+The vendored game is the offline build from Coastwatch `320b710`. To update,
+run `python3 build.py` in the Coastwatch checkout and copy `dist/index.html`
+to `lab/static/games/coastwatch/index.html` here. Update the revision above,
+test both missions, and review the Lab diff before publishing. No game repository
+credentials are needed at build or deployment time.
+
 ## Useful commands
 
 ```bash

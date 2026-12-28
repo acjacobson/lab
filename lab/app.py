@@ -3,8 +3,8 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -54,6 +54,30 @@ def sailing(request: Request):
         "sailing.html",
         {"app_name": APP_NAME},
     )
+
+
+COASTWATCH = "/games/coastwatch/"
+
+
+@app.get("/games/coastwatch/{level}/")
+@app.get("/games/coastwatch/{level}")
+def coastwatch_level(level: str):
+    destinations = {"1": COASTWATCH, "2": COASTWATCH + "?fleet"}
+    if level not in destinations:
+        raise HTTPException(status_code=404, detail="Unknown Coastwatch mission")
+    return RedirectResponse(destinations[level])
+
+
+@app.get("/games/coastwatch")
+@app.get(COASTWATCH)
+def coastwatch(request: Request, level: str | None = None):
+    if level is not None:
+        return coastwatch_level(level)
+    # The standalone build expects the literal query string '?fleet'.
+    fleet = "fleet" in request.query_params
+    if request.url.path != COASTWATCH or (fleet and request.url.query != "fleet"):
+        return coastwatch_level("2" if fleet else "1")
+    return FileResponse("lab/static/games/coastwatch/index.html", media_type="text/html")
 
 
 @app.get("/blog", response_class=HTMLResponse)
