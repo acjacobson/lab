@@ -12,6 +12,8 @@ def test_coastwatch_listing_and_build():
     assert page.status_code == 200
     assert page.headers['content-type'].startswith('text/html')
     assert 'COASTWATCH' in page.text
+    assert 'data-level="1">01 Dover' in page.text
+    assert 'data-level="2">02 Sea Lion' in page.text
     assert 'const embedded={};' not in page.text
     assert client.get(base + '?fleet').content == page.content
 
