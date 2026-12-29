@@ -33,7 +33,7 @@ Tap **01 Dover** or **02 Sea Lion** on the title screen to start that mission
 and enable sound. Numbered links and `?level=1` or `?level=2` highlight the
 requested mission as the default. Either mission remains playable.
 
-Coastwatch offline build SHA-256: `904d33a42a6e2a5aec5fdb65aff31e8f1152698d94dbf5a358eeeab03052c95a`. To update,
+Coastwatch offline build SHA-256: `23b4da664161dd434037ed1fd0da152b2ae302fb3c8f9ef891d55f77383911f5`. To update,
 run `python3 build.py` in the Coastwatch checkout and copy `dist/index.html`
 to `lab/static/games/coastwatch/index.html` here. Update the hash above,
 test both missions, and review the Lab diff before publishing. No game repository
