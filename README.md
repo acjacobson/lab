@@ -28,15 +28,17 @@ Open <http://127.0.0.1:8080>.
 - [Campaign](https://lab.straylantern.com/games/coastwatch/)
 - [Level 1: Dover](https://lab.straylantern.com/games/coastwatch/1)
 - [Level 2: Sea Lion](https://lab.straylantern.com/games/coastwatch/2)
+- [Level 3: France](https://lab.straylantern.com/games/coastwatch/3)
+- [Level 4: Iron Harbor](https://lab.straylantern.com/games/coastwatch/4)
 
-Tap **01 Dover** or **02 Sea Lion** on the title screen to start that mission
-and enable sound. Numbered links and `?level=1` or `?level=2` highlight the
-requested mission as the default. Either mission remains playable.
+Open the campaign map to play in order and save progress in this browser.
+For Quick Play, tap any mission on the title screen to start with sound.
+Numbered links and `?level=1` through `?level=4` highlight a mission without starting it.
 
-Coastwatch offline build SHA-256: `23b4da664161dd434037ed1fd0da152b2ae302fb3c8f9ef891d55f77383911f5`. To update,
+Coastwatch offline build SHA-256: `e1eca3e25b3f3b35a268ef8bdc07db7fdb23abf54013967bee3eaf791a1e00da`. To update,
 run `python3 build.py` in the Coastwatch checkout and copy `dist/index.html`
 to `lab/static/games/coastwatch/index.html` here. Update the hash above,
-test both missions, and review the Lab diff before publishing. No game repository
+test all four missions, and review the Lab diff before publishing. No game repository
 credentials are needed at build or deployment time.
 
 ## Useful commands

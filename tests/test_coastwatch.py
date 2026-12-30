@@ -12,18 +12,24 @@ def test_coastwatch_listing_and_build():
     assert page.status_code == 200
     assert page.headers['content-type'].startswith('text/html')
     assert 'COASTWATCH' in page.text
-    assert 'data-level="1">01 Dover' in page.text
-    assert 'data-level="2">02 Sea Lion' in page.text
+    assert 'Iron Harbor' in client.get('/').text
+    for level, name in enumerate(['Dover', 'Sea Lion', 'France', 'Harbor'], 1):
+        assert f'data-level="{level}"><span>0{level} </span>{name}' in page.text
+    assert 'Iron Harbor' in page.text
     assert 'const embedded={};' not in page.text
     assert client.get(base + '?fleet').content == page.content
 
 
 def test_coastwatch_level_links():
-    for link, destination in [('1', base), ('2', base + '?fleet')]:
+    for link, query in [('1', ''), ('2', '?fleet'), ('3', '?france'), ('4', '?harbor')]:
+        destination = base + query
+        if query:
+            for path in (base.rstrip('/') + query, destination + '=', destination + '&via=lab'):
+                assert str(client.get(path).url) == 'http://testserver' + destination
         for path in (link, link + '/', '?level=' + link):
             response = client.get(base + path)
             assert response.status_code == 200
             assert str(response.url) == 'http://testserver' + destination
-    assert client.get(base + '3').status_code == 404
+    assert client.get(base + '5').status_code == 404
     assert client.get(base + '?level=0').status_code == 404
     assert client.get(base.rstrip('/') + '?fleet').url.query == b'fleet'

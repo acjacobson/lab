@@ -57,15 +57,16 @@ def sailing(request: Request):
 
 
 COASTWATCH = "/games/coastwatch/"
+MISSION_QUERIES = {"1": "", "2": "fleet", "3": "france", "4": "harbor"}
 
 
 @app.get("/games/coastwatch/{level}/")
 @app.get("/games/coastwatch/{level}")
 def coastwatch_level(level: str):
-    destinations = {"1": COASTWATCH, "2": COASTWATCH + "?fleet"}
-    if level not in destinations:
+    if level not in MISSION_QUERIES:
         raise HTTPException(status_code=404, detail="Unknown Coastwatch mission")
-    return RedirectResponse(destinations[level])
+    query = MISSION_QUERIES[level]
+    return RedirectResponse(COASTWATCH + ("?" + query if query else ""))
 
 
 @app.get("/games/coastwatch")
@@ -73,10 +74,14 @@ def coastwatch_level(level: str):
 def coastwatch(request: Request, level: str | None = None):
     if level is not None:
         return coastwatch_level(level)
-    # The standalone build expects the literal query string '?fleet'.
-    fleet = "fleet" in request.query_params
-    if request.url.path != COASTWATCH or (fleet and request.url.query != "fleet"):
-        return coastwatch_level("2" if fleet else "1")
+    # The game compares the entire query literally, including any trailing '='.
+    for number, query in MISSION_QUERIES.items():
+        if query and query in request.query_params:
+            if request.url.path != COASTWATCH or request.url.query != query:
+                return coastwatch_level(number)
+            break
+    if request.url.path != COASTWATCH:
+        return coastwatch_level("1")
     return FileResponse("lab/static/games/coastwatch/index.html", media_type="text/html")
 
 
