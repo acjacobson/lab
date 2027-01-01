@@ -57,7 +57,10 @@ def sailing(request: Request):
 
 
 COASTWATCH = "/games/coastwatch/"
-MISSION_QUERIES = {"1": "", "2": "fleet", "3": "france", "4": "harbor"}
+MISSION_QUERIES = {
+    "1": "", "2": "fleet", "3": "france", "4": "harbor",
+    "5": "lowlands", "6": "heartland",
+}
 
 
 @app.get("/games/coastwatch/{level}/")

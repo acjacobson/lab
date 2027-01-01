@@ -30,16 +30,19 @@ Open <http://127.0.0.1:8080>.
 - [Level 2: Sea Lion](https://lab.straylantern.com/games/coastwatch/2)
 - [Level 3: France](https://lab.straylantern.com/games/coastwatch/3)
 - [Level 4: Iron Harbor](https://lab.straylantern.com/games/coastwatch/4)
+- [Level 5: The Lowlands](https://lab.straylantern.com/games/coastwatch/5)
+- [Level 6: Industrial Heartland](https://lab.straylantern.com/games/coastwatch/6)
 
 Open the campaign map to play in order and save progress in this browser.
 For Quick Play, tap any mission on the title screen to start with sound.
-Numbered links and `?level=1` through `?level=4` highlight a mission without starting it.
+Numbered links and `?level=1` through `?level=6` highlight a mission without starting it.
 
-Coastwatch offline build SHA-256: `e1eca3e25b3f3b35a268ef8bdc07db7fdb23abf54013967bee3eaf791a1e00da`. To update,
-run `python3 build.py` in the Coastwatch checkout and copy `dist/index.html`
-to `lab/static/games/coastwatch/index.html` here. Update the hash above,
-test all four missions, and review the Lab diff before publishing. No game repository
-credentials are needed at build or deployment time.
+Coastwatch source: [`a1f1845`](https://github.com/acjacobson/coastwatch/commit/a1f1845a7bf1c45abbc5c0d28d217003900dd342).
+Offline build SHA-256: `79479ed3dee4ef483e6b04a0e5b17ca66a8b88439541ef4a5c74a0f2a980eab9`.
+To update, run `python3 build.py` in the canonical Coastwatch checkout and copy
+`dist/index.html` to `lab/static/games/coastwatch/index.html` here. Update the source
+revision and hash, test all mission links, and review the Lab diff before publishing.
+No game repository credentials are needed at build or deployment time.
 
 ## Useful commands
 

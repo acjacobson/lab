@@ -1,23 +1,27 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Coastwatch • Channel 1940</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081923;color:#fff4d2;display:grid;place-items:center;height:100dvh;font:bold 14px 'Courier New',monospace;user-select:none}main{width:min(100vw,66.66dvh);aspect-ratio:2/3;position:relative;container-type:inline-size;overflow:hidden;box-shadow:0 0 0 3px #38505a,0 0 60px #0008;touch-action:none}canvas{width:100%;height:100%;image-rendering:pixelated;display:block}header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;background:#0b2231ed;padding:0 4%;height:11cqw;font-size:3.3cqw;letter-spacing:.12em}header{top:0;border-bottom:1px solid #ffffff50}footer{bottom:0;border-top:1px solid #ffffff50;font-size:2.7cqw}b{color:#ffcb54}button{font:inherit;text-transform:uppercase;cursor:pointer;color:inherit;background:none;border:0;letter-spacing:inherit;padding:0;min-height:100%}button:hover{color:white;filter:brightness(1.15)}button:disabled{opacity:.5;cursor:default}section{position:absolute;inset:0;text-align:center;pointer-events:none;text-shadow:0 .5cqw #102435}#label{position:absolute;top:15%;width:100%;font-size:3.3cqw;letter-spacing:.32em;color:#ffdf86}h1{margin:0;position:absolute;top:19%;width:100%;font:1000 italic 12.1cqw 'DejaVu Sans',sans-serif;letter-spacing:-.08em;transform:scaleX(.95);text-shadow:0 .9cqw #c66b36,0 1.8cqw #102533;-webkit-text-stroke:.35cqw #102533}#brief{position:absolute;top:33%;width:100%;font-size:3.1cqw;letter-spacing:.06em}#go{position:absolute;pointer-events:auto;top:69%;left:25%;width:50%;min-height:0;height:9%;background:#ffcb54;border:.6cqw solid #132739;box-shadow:inset 0 .7cqw #ffe99e,0 .9cqw #a4552c,0 1.6cqw #132739;color:#132739;font-size:4.7cqw;letter-spacing:.13em;font-weight:900}#hint{position:absolute;top:82%;width:100%;font-size:3cqw;line-height:1.55}#bomb{color:#ffd05c}#menu:not(.intro){background:#081923aa}#menu:not(.intro) h1{font-size:10cqw;top:40%}#menu:not(.intro) #label{top:34%}#menu:not(.intro) #brief{top:53%}#menu:not(.intro) #go{top:62%}
-#pad{display:none}
+footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pause{grid-column:1}#bomb{grid-column:2}#missionPicker{grid-column:3;color:#ffdf86}
+#wave{position:absolute;bottom:100%;left:0;right:0;text-align:center;line-height:10cqw;font-size:max(10px,2.7cqw);background:#0b2231ed;pointer-events:none}
 @media (pointer:coarse),(max-width:540px){
  html,body{overscroll-behavior:none;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none}
- body{--deck:clamp(72px,14dvh,118px);padding-bottom:var(--deck)}
+ body{--deck:60px;padding-bottom:var(--deck)}
  main{width:min(100vw,calc((100dvh - var(--deck)) * .6666));overflow:visible}
  header{font-size:max(11px,3.3cqw);letter-spacing:.04em}#sound{min-width:52px;min-height:44px}
  #go{min-height:44px;font-size:max(14px,4.7cqw)}#hint{font-size:max(11px,3.2cqw);letter-spacing:0}
  footer{top:100%;height:var(--deck);padding:8px;gap:8px;letter-spacing:.04em;font-size:13px;background:#102936}
- #wave{position:absolute;bottom:100%;left:0;right:0;text-align:center;line-height:10cqw;font-size:max(10px,2.7cqw);background:#0b2231ed;pointer-events:none}
- footer button,#pad{min-height:52px;height:100%;border:1px solid #507382;border-radius:8px;display:grid;place-items:center;background:#1a3b4c}
- #pad{flex:1;background:repeating-linear-gradient(110deg,#133241 0 6px,#183a48 6px 8px);color:#abced6;text-align:center;font-size:12px;line-height:1.55}
- #bomb{background:#ffcb54;color:#152734;min-width:27%;font-weight:900}#pause{min-width:21%}footer button:active,#pad:active{filter:brightness(1.35)}
+ footer button{min-height:44px;height:100%;border:1px solid #507382;border-radius:8px;background:#1a3b4c}
+ #bomb{background:#ffcb54;color:#152734;font-weight:900}footer button:active{filter:brightness(1.35)}
 }
 @media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:540px){
- body{padding:0}main{width:min(66.66dvh,58vw)}footer{inset:0 auto 0 50%;transform:translateX(-50%);width:100vw;height:100%;background:none;pointer-events:none;border:0;padding:0 3vw}
- footer button,#pad{position:absolute;pointer-events:auto;width:16vw;min-width:0!important;height:24%;font-size:12px}
- #pad{left:3vw;height:65%;bottom:8%}#bomb{right:3vw;bottom:8%}#pause{right:3vw;top:10%}#wave{bottom:0;left:50%;transform:translateX(-50%);width:100cqw}#go{top:66%}#hint{font-size:10px;line-height:1.25}#sound{font-size:10px}
+ body{padding:0}main{width:min(66.66dvh,58vw)}footer{display:block;inset:0 auto 0 50%;transform:translateX(-50%);width:100vw;height:100%;background:none;pointer-events:none;border:0;padding:0}
+ footer button{position:absolute;pointer-events:auto;width:16vw;height:24%;font-size:12px}
+ #bomb{left:50%;transform:translateX(-50%);bottom:0;height:44px}
+ main:has(#menu:not([hidden])) #bomb{visibility:hidden}
+ #pause{left:3vw;top:10%}#missionPicker{right:3vw;top:10%}
+ #wave{bottom:8%;left:auto;right:3vw;width:16vw;line-height:1.3;background:none}
+ #go{top:66%}#hint{font-size:10px;line-height:1.25}#sound{font-size:10px}
 }
 #sound{align-self:flex-start}
 #channels:not([hidden]){position:absolute;top:14%;left:5%;right:5%;display:flex;justify-content:center;gap:3%;pointer-events:auto}
@@ -99,6 +103,10 @@
  #missions button{font-size:9px;white-space:nowrap}#missions button span{display:none}
  #missions .best{font-size:9px;white-space:normal;line-height:1.05}#missions .stars{font-size:4.1cqw}
 }
+#missions{top:55%;display:grid;grid-template-columns:repeat(6,1fr);gap:1.2cqw}
+#missions button{grid-column:span 2;min-height:44px;padding:.7cqw 0}
+#missions .stars{line-height:1.05}
+@container (max-width:245px){#missions{top:52%}#missions button{padding:0}#missions .best{white-space:nowrap}}
 </style>
 <main><canvas width=240 height=360 aria-label="Air battle over the Channel"></canvas><header><span><b>1P</b> <span id=points>000000</span></span><span>HULL <b id=hull>◆◆◆</b></span><button id=sound>FX ON</button></header>
 <span id=signal></span><section id=menu class=intro>
@@ -108,12 +116,14 @@
   <button data-level="2"><span>02 </span>Sea Lion</button>
   <button data-level="3"><span>03 </span>France</button>
   <button data-level="4"><span>04 </span>Harbor</button>
+  <button data-level="5"><span>05 </span>Lowlands</button>
+  <button data-level="6"><span>06 </span>Heartland</button>
  </div>
  <div id=stats><span>KILLS <b id=kills></b></span><span>DAMAGE <b id=damage></b></span><span>BOMB HITS <b id=accuracy></b></span></div>
  <ul id=awards aria-label="Mission objectives" hidden></ul>
  <button id=replay hidden>Replay</button><button id=continueRun hidden>Continue</button>
  <button id=go>Scramble</button><div id=hint>Arrows / WASD / drag to fly<br>Auto-fire · Space to bomb</div>
-</section><footer><button id=bomb>BOMB × 3</button><span id=wave>PLAYTEST</span><button id=pause>P · PAUSE</button></footer>
+</section><footer><button id=pause>P · PAUSE</button><button id=bomb>BOMB × 3</button><button id=missionPicker hidden>Missions</button><span id=wave>PLAYTEST</span></footer>
 <section id=chart hidden aria-label="Campaign map">
  <h2>Channel Command</h2><div id=chartStatus></div>
  <div id=routes></div><button id=home>Quick play</button><div id=routeHint></div>
@@ -591,12 +601,464 @@ function drawHarbor(){
 }
 </script>
 <script>'use strict';
+// Rail crossings use the scrolling ground clock; the engine keeps moving at the junction.
+const railStop=5180;
+function newRail(){
+ const sites=[];
+ function unit(kind,entry,offset,hp){
+  const s={kind,entry,offset,hp,full:hp,x:120+offset,y:-entry/2};sites.push(s);return s;
+ }
+ const boss=unit('engine',railStop-200,0,28);
+ const crossings=[[220,-43,1,152],[1580,-86,-1,115],[2980,43,-1,70]];
+ const bridges=crossings.map(([entry,offset,dir,phase])=>{
+  const car=unit('car',boss.entry,offset,4);car.phase=phase;
+  return {entry,x:riverX(entry/2),span:riverBank(entry/2)+7,y:-entry/2,car,dir,cut:false};
+ });
+ const cars=bridges.map(b=>b.car);
+ const trucks=[420,950,1380,1820,1970,2350,2490,2920,3070,3440,3580,3850,4010,4180,4480,4590];
+ for(const [i,t] of trucks.entries())unit('truck',t,i%2?64:-64,3);
+ return {sites,boss,cars,bridges,cut:0,trucks:0,armed:true,target:null,lock:0,cool:0,rockets:[],warning:null};
+}
+function railGoals(){return [
+ ['Cut a bridge in time',strike.cut>0],['Stop all rail deliveries',strike.cut===strike.bridges.length],
+ ['Destroy five trucks',strike.trucks>=5],['Silence all gun cars',strike.cars.every(s=>!s.hp)],['Wreck the engine',!strike.boss.hp]
+]}
+function railY(s,t){return (Math.min(t,railStop)-s.entry)*(s.kind==='truck'?.7:.5)}
+// Roads and bridge spans share the same world-space banks as the painted river.
+function riverX(distance){return 120+34*sin(distance*.011)+12*sin(distance*.023+.7)}
+function riverBank(distance){return 17+4*sin(distance*.017+.4)}
+function roadX(offset,distance){
+ const x=120+offset+19*sin(distance*.024+offset*.02),bank=riverBank(distance)+13;
+ return offset<0?Math.min(x,riverX(distance)-bank):Math.max(x,riverX(distance)+bank);
+}
+function railX(s,t){
+ if(s.kind==='truck')return roadX(s.offset,Math.min(t,railStop)/2-railY(s,t));
+ return 120+s.offset+52*sin((t-railStop)*.009);
+}
+function railTarget(p,ahead){
+ const t=tick+ahead;
+ return strike.bridges.find(b=>!b.cut&&t-b.entry<420&&Math.abs(p.x-b.x)<=b.span&&Math.abs(p.y-railY(b,t))<=14)||
+  strike.sites.find(s=>s.hp&&Math.abs(p.x-railX(s,t))<=(s.kind==='truck'?10:18)&&Math.abs(p.y-railY(s,t))<=12);
+}
+function railHit(s,power){
+ if(!s.hp||finishing)return;
+ s.hp=Math.max(0,s.hp-power);burst(s.x,s.y,s.hp?6:38);fx(s.hp?'deck':'heavy',s.x);
+ if(s.hp)return;
+ sortie.kills++;score+=s===strike.boss?5000:s.kind==='car'?1000:450;
+ if(s.kind==='truck'&&++strike.trucks===5)announce(repairHull()?'FIVE TRUCKS • HULL +1':'FIVE TRUCKS DOWN');
+ if(s===strike.boss){
+  strike.warning=null;strike.rockets=[];beginOutro(s);
+  finishing.railDir=Math.sign(cos((tick-railStop)*.009));
+ }
+}
+function railShell(q){
+ const truck=strike.sites.find(s=>s.kind==='truck'&&s.hp&&s.y>28&&Math.abs(q.x-s.x)<9&&Math.abs(q.y-s.y)<12);
+ if(truck)railHit(truck,1);
+ return !!truck;
+}
+function railStep(){
+ const a=strike;
+ for(const s of a.sites){s.x=railX(s,tick);s.y=railY(s,tick)}
+ for(const b of a.bridges){
+  b.y=railY(b,tick);
+  if(!b.cut&&tick-b.entry===420)announce('TRAIN THROUGH • GUN CAR +1');
+ }
+ rocketsStep(railHit);
+ if(finishing)return;
+ if(drop&&++drop.age>=fallTime){
+  const s=railTarget(drop,0);
+  if(s){
+   sortie.hits++;
+   if(s.car){
+    s.cut=true;s.cutAt=tick;s.car.hp=0;a.cut++;score+=1500;burst(s.x,s.y,52);fx('breach',s.x);
+    announce('BRIDGE CUT • GUN CAR DENIED');
+   }else railHit(s,3);
+  }else{burst(drop.x,drop.y,10);fx('blast',drop.x)}
+  drop=null;
+ }
+ if(finishing)return;
+ if(bombs<3&&++reload>=rearmTime){bombs++;reload=0;fx('rack')}
+ $('bomb').disabled=!bombs||!!drop;
+ // Stagger the fighter screen against the road guns, then leave room for the train.
+ if(tick<4730&&(tick%legTicks)%[360,300,260][leg()]===100)franceFlight(leg()?4:3,leg()===2);
+ for(const s of a.sites){
+  if(!s.hp||s.y<40||s.y>260||s===a.boss||Math.hypot(s.x-pilot.x,s.y-pilot.y)<60)continue;
+  const car=s.kind==='car';
+  if((tick-s.entry)%(car?164:206)===(car?s.phase:152)){
+   volley(s,1,car ? .23 : .19,car?2.1:1.9);burst(s.x,s.y,7);fx('flak',s.x);
+  }
+ }
+ if(tick<railStop)return;
+ const b=a.boss;
+ const beat=(tick-railStop)%126;
+ if(!beat)a.warning={x:pilot.x,at:tick+40};
+ if(a.warning?.at===tick){
+  for(let j=-1;j<=1;j++)fire({x:a.warning.x+j*13,y:b.y},Math.PI/2,3.1);
+  fx('salvo',b.x);a.warning=null;
+ }
+ // Aim again after the lane dodge. A damaged engine covers both flanks.
+ if(beat===78&&Math.hypot(pilot.x-b.x,pilot.y-b.y)>60){
+  volley(b,b.hp<=b.full/2?2:1,.25,2.25);burst(b.x,b.y,8);fx('flak',b.x);
+ }
+}
+function railStatus(){
+ if(finishing)return 'LINE CUT';
+ if(mode!=='play')return 'THE LOWLANDS';
+ if(strike.warning)return 'DODGE THE RED LANE';
+ if(tick<noticeUntil)return notice;
+ const bridge=strike.bridges.find(b=>!b.cut&&b.y>=0&&tick-b.entry<420);
+ if(bridge)return `CROSSING IN ${Math.ceil((bridge.entry+420-tick)/60)}s • BOMB ON GOLD`;
+ if(tick>=railStop-210)return `GUN CARS ${strike.cars.filter(s=>s.hp).length} • TRACK ENGINE`;
+ return `BRIDGES ${strike.cut}/${strike.bridges.length} • TRUCKS ${strike.trucks}`;
+}
+function railPrompt(){
+ if(tick<190)return '05 / THE LOWLANDS';
+ if(strike.bridges.some(b=>!b.cut&&b.y>=0&&b.y<100))return 'BOMB THE BRIDGE';
+ if(tick>880&&tick<1140)return 'STRAFE TRUCKS • 5 FOR REPAIR';
+ if(tick>4650&&tick<4920)return 'LEAD THE ENGINE';
+ return '';
+}
+function railWreckPose(s,t){
+ const engine=s===strike.boss,dir=finishing.railDir;
+ const side=Math.sign(s.offset)*dir;
+ const delay=engine?0:side>0?8:16;
+ const u=clamp((t-delay)/52,0,1),slide=1-(1-u)**3;
+ return {x:s.x+dir*27*slide+Math.sign(s.offset)*8*u,
+  y:s.y+(engine?26:side>0?-19:34)*u,angle:(engine?dir*.92:side*1.1)*u,
+  fireAt:engine?22:delay+26};
+}
+function railFinale(t){
+ const b=strike.boss,engine=railWreckPose(b,t);
+ finishing.x=engine.x;finishing.y=engine.y;
+ for(const s of [b,...strike.cars]){
+  if(s!==b&&!s.hp)continue;
+  const {x,y,fireAt}=railWreckPose(s,t);
+  if(t===fireAt||s===b&&t===72){
+   burst(x,y,s===b?90:38);fx(s===b?'heavy':'blast',x);
+  }
+ }
+}
+function drawRailFire(x,y,t,engine){
+ const size=engine?1:.55;
+ for(let i=0;i<8;i++){
+  const a=t-i*6;if(a<0)continue;
+  const drift=a%50;
+  puff(x+sin(i*4)*6+drift*.38,y-drift*.88,(5+drift*.23)*size,i%2?'#4b403c':'#302c2d');
+ }
+ for(let i=0;i<4;i++){
+  const h=7+sin(t*.37+i*2)*4+(t<22?(22-t)*.65:0),dx=(i-1.5)*7*size;
+  puff(x+dx,y-h*size,(5+h*.12)*size,'#ff6f28');
+  puff(x+dx,y-h*size+4*size,3.8*size,'#ffd164');
+ }
+}
+function railTerrain(){
+ const drift=Math.min(tick,railStop)/2;
+ rect(0,0,240,360,'#495f49');
+ for(let y=drift%144-144;y<360;y+=144){
+  for(const x of [0,136]){
+   rect(x,y,102,53,'#818352');rect(x+3,y+55,94,84,'#667849');
+   for(let j=2;j<53;j+=5)rect(x,y+j,99,1,'#71734b');
+   rect(x+10,y+65,23,39,'#9b8a5a');
+   const farm=x?215:9,fy=y+(x?80:19);
+   rect(farm+2,fy+3,17,10,'#37483a');rect(farm,fy,17,10,'#8a5541');rect(farm,fy,17,4,'#c28760');
+   rect(farm+2,fy+6,3,3,'#e1cf9b');rect(farm+11,fy+5,4,5,'#4e4339');
+   for(let j=0;j<7;j++)rect(x+31+j*9,y+134-j%2*4,7,7,'#344e3a');
+  }
+ }
+ for(let y=0;y<360;y+=2){
+  const d=drift-y,x=riverX(d),w=riverBank(d);
+  rect(x-w-3,y,2*w+6,2,'#a49d6e');
+  rect(x-w,y,2*w,2,'#265c72');
+  rect(x-w+3,y,2*w-6,2,'#438291');
+ }
+ for(let i=Math.ceil((drift-359)/13);i*13<=drift;i++){
+  const d=i*13,y=drift-d,x=riverX(d)+sin(i*2.7)*(riverBank(d)-6);
+  rect(x-2,y,4+2*cos(i),1,'#8bbaac');
+ }
+ for(const offset of [-64,64]){
+  for(let y=0;y<360;y+=2){
+   const x=roadX(offset,drift-y);
+   rect(x-10,y,20,2,'#685f47');rect(x-8,y,16,2,'#ac986e');
+   for(const d of [-4,4])rect(x+d,y,1,2,'#95825e');
+  }
+ }
+}
+function railway(y,gap){
+ for(let x=0;x<240;x+=4){
+  if(gap&&x+4>gap.x-gap.span&&x<gap.x+gap.span)continue;
+  rect(x,y-6,4,13,'#433e36');rect(x,y-6,2,13,'#796446');
+  for(const d of [-4,4])rect(x,y+d,4,1,'#d7c7a6');
+ }
+}
+function wagon(x,y,engine,dead){
+ rect(x-19,y-9,38,20,ink);rect(x-16,y-8,32,15,dead?'#483634':'#748082');
+ rect(x-15,y-7,30,2,dead?'#634537':'#c3cdbf');
+ for(let k=-13;k<=13;k+=6)rect(x+k,y+6,3,3,ink);
+ if(dead){rect(x-5,y-3,9,6,'#261e20');return}
+ if(engine){
+  rect(x-15,y-6,9,12,'#ba4a2d');rect(x-5,y-5,20,10,'#37454b');rect(x-4,y-4,17,2,'#acb8b2');
+  rect(x+7,y-4,6,7,ink);rect(x+16,y-2,3,4,gold);
+  for(let j=0;j<6;j++)rect(x+8-j*4+sin(tick*.08+j)*2,y-6-j*4,4+j,5+j,'#e1ddc480');
+ }else{rect(x-6,y-5,12,10,ink);rect(x-4,y-4,8,7,'#a95934');rect(x-1,y,3,13,ink)}
+}
+function drawBridgeCollapse(b){
+ const age=tick-b.cutAt;
+ if(age>=64)return;
+ // The broken deck drifts downriver, then disappears into the spray.
+ for(const d of [-1,1]){
+  const fall=age*age*(d<0?.045:.062);
+  if(fall>38)continue;
+  const span=b.span-3;
+  c.save();c.translate(b.x+d*(span/2+age*.13),b.y+fall);c.rotate(d*age*.026);
+  rect(-span/2,-6,span,13,'#433e36');
+  for(let x=-span/2;x<span/2;x+=4)rect(x,-6,2,13,'#796446');
+  for(const rail of [-4,4])rect(-span/2,rail,span,1,'#d7c7a6');
+  c.restore();
+ }
+ if(age<12){
+  puff(b.x,b.y,10+age,'#ff912e');puff(b.x,b.y-2,7+age*.55,'#fff0b0');
+ }
+ const splash=age-21;
+ if(splash>=0){
+  c.save();c.globalAlpha=1-splash/43;
+  for(const d of [-1,1])ring(b.x+d*b.span*.36,b.y+23+splash*.3,3+splash*.7,'#bde9dc');
+  for(let j=0;j<12;j++){
+   const x=b.x+sin(j*7)*(5+splash*.85),y=b.y+24+splash*.27-(.9+j%4*.25)*splash+.035*splash*splash;
+   rect(x,y,2,2,j%3?'#bde9dc':cream);
+  }
+  c.restore();
+ }
+}
+function drawRail(){
+ for(const b of strike.bridges){
+  if(b.y<0||b.y>380)continue;
+  railway(b.y,b.cut?b:null);
+  if(b.cut){drawBridgeCollapse(b);continue}
+  for(const d of [-1,1]){
+   rect(b.x-b.span,b.y+d*9,2*b.span,3,ink);
+   for(let x=b.x-b.span;x<b.x+b.span-4;x+=8)rect(x,b.y+d*9,5,3,b.y<210?gold:'#a9a495');
+  }
+  const x=b.x+b.dir*(tick-b.entry-420)*.38;
+  wagon(x,b.y,true,false);wagon(x-b.dir*40,b.y,false,false);
+ }
+ const a=strike,b=a.boss;
+ if(b.y>-12)railway(b.y,false);
+ const fires=[];
+ for(const s of a.sites){
+  if(s.y<-15||s.y>380)continue;
+  const {x,y}=s;
+  if(s.kind==='truck'){
+   if(!s.hp)continue;
+   rect(x-8,y-11,16,24,ink);rect(x-6,y-10,12,20,'#a07845');rect(x-5,y+4,10,3,'#da9a54');
+   rect(x-5,y-7,10,9,'#3b4341');rect(x-1,y-2,3,14,ink);
+  }else{
+   if(s.kind==='car'&&a.bridges.some(r=>r.cut&&r.car===s))continue;
+   if(finishing){
+    const t=finishing.age,pose=railWreckPose(s,t),burning=(s===b||s.hp)&&t>=pose.fireAt;
+    c.save();c.translate(pose.x,pose.y);c.rotate(pose.angle);
+    wagon(0,0,s===b,burning||s!==b&&!s.hp);c.restore();
+    if(burning)fires.push([pose.x,pose.y,t-pose.fireAt,s===b]);
+    else if(s===b)for(let i=0;i<9;i++){
+     const skid=(t+i*3)%23;
+     rect(pose.x-finishing.railDir*skid*1.5,pose.y+6+sin(i*4)*skid*.4,2,2,i%3?gold:cream);
+    }
+   }else wagon(x,y,s===b,!s.hp);
+  }
+  if(!s.hp||finishing)continue;
+  const w=s.kind==='truck'?10:20;
+  for(const d of [-1,1])rect(x+d*w,y-7,1,14,gold);
+  if(a.target===s){rect(x-15,y-16,30,4,ink);rect(x-14,y-15,28*a.lock/lockTime,2,'#6fffd4')}
+ }
+ if(b.y>0&&!finishing){rect(48,31,144,6,ink);rect(50,33,140*b.hp/b.full,2,'#ff7548')}
+ if(a.warning&&!pilot.crash){
+  const x=a.warning.x;rect(x-17,b.y,35,260,'#e640213d');
+  for(let y=b.y;y<360;y+=10)for(const d of [-1,1])rect(x+d*17,y,2,6,tick%10<5?'#ff6437':cream);
+ }
+ for(const fire of fires)drawRailFire(...fire);
+ drawRockets();
+}
+</script>
+<script>'use strict';
+const heartlandStop=3120;
+const powerYard={halfWidth:30,halfHeight:16};
+// Fixed placements along the approach, using the same scroll as ground targets.
+const heartlandLights=[160,520,1040,1320,1680,2040,2360,2560,2840,3010]
+ .map((entry,i)=>({entry,x:i%2?204:36,phase:i*2.35}));
+function newHeartland(){
+ const unit=(kind,x,entry,hp)=>({kind,x,entry,hp,max:hp,y:-entry/2});
+ const power=unit('power',65,1130,3),works=unit('works',120,2920,26);
+ const sheds=[unit('shed',175,670,3),unit('shed',152,1770,3)];
+ const guns=[unit('gun',44,2740,3),unit('gun',197,2800,3)];
+ return {sites:[works,power,...sheds,...guns],power,works,sheds,guns,armed:true,target:null,lock:0,cool:0,rockets:[],markedUntil:0,spotAt:0};
+}
+function heartlandY(site,t){return (Math.min(t,heartlandStop)-site.entry)/2}
+function heartlandTarget(p,ahead){
+ return strike.sites.find(s=>s.hp&&Math.abs(p.x-s.x)<(s.kind==='power'?powerYard.halfWidth:s.kind==='works'?34:s.kind==='gun'?13:21)&&
+  Math.abs(p.y-heartlandY(s,tick+ahead))<(s.kind==='power'?powerYard.halfHeight:s.kind==='works'?20:16));
+}
+function heartlandGoals(){return [
+ ['Black out the searchlights',!strike.power.hp],['Hit both workshops',strike.sheds.every(s=>!s.hp)],
+ ['Silence the yard guns',strike.guns.every(s=>!s.hp)],['Wreck the aircraft works',!strike.works.hp]
+]}
+function heartlandHit(s,power){
+ if(!s.hp||finishing)return;
+ s.hp=Math.max(0,s.hp-power);burst(s.x,s.y,s.hp?8:43);fx(s.hp?'deck':'heavy',s.x);
+ if(s.hp)return;
+ s.deadAt=tick;sortie.kills++;score+=s===strike.works?5500:s.kind==='shed'?1600:900;
+ if(s===strike.power){strike.markedUntil=0;announce('POWER CUT • LIGHTS OUT')}
+ if(s===strike.works){strike.rockets=[];beginOutro(s)}
+}
+function heartlandMounts(){
+ return heartlandLights.map(l=>({...l,y:heartlandY(l,tick)})).filter(l=>l.y>=-6&&l.y<=366);
+}
+function heartlandBeams(mounts=heartlandMounts()){
+ if(!strike.power.hp||finishing)return [];
+ return mounts.map(l=>({...l,endY:l.y+183,to:120+100*sin(tick*.012+l.phase)}));
+}
+function heartlandStep(){
+ const a=strike;
+ for(const s of a.sites)s.y=heartlandY(s,tick);
+ rocketsStep(heartlandHit);if(finishing)return;
+ if(drop&&++drop.age>=fallTime){
+  const s=heartlandTarget(drop,0);
+  if(s){sortie.hits++;heartlandHit(s,3)}else{burst(drop.x,drop.y,10);fx('blast',drop.x)}
+  drop=null;
+ }
+ if(finishing)return;
+ if(bombs<3&&++reload>=rearmTime){bombs++;reload=0;fx('rack')}
+ $('bomb').disabled=!bombs||!!drop;
+ if(tick>400&&tick<heartlandStop-320&&tick%410===0)franceFlight(3,false);
+ if(tick>=a.spotAt&&pilot.y>=160)for(const beam of heartlandBeams()){
+  const u=(pilot.y-beam.y)/(beam.endY-beam.y),x=beam.x+(beam.to-beam.x)*u;
+  if(u<0||u>1||Math.abs(x-pilot.x)>25*u)continue;
+  a.spotAt=tick+155;a.markedUntil=tick+95;
+  volley(beam,1,.20,2.25);fx('flak',beam.x);break;
+ }
+ for(const [i,s] of a.guns.entries())if(s.hp&&s.y>36&&Math.hypot(s.x-pilot.x,s.y-pilot.y)>57&&tick%174===36+i*82){
+  volley(s,1,.19,2);fx('flak',s.x);
+ }
+ if(tick>=heartlandStop){
+  const beat=(tick-heartlandStop)%300;
+  if(beat===0)franceFlight(2,false);
+  if(beat%110===62&&Math.hypot(a.works.x-pilot.x,a.works.y-pilot.y)>58){volley(a.works,1,.22,2.55);fx('salvo',120)}
+ }
+}
+function heartlandStatus(){
+ if(finishing)return 'AIRCRAFT WORKS DOWN';
+ if(mode!=='play')return 'INDUSTRIAL HEARTLAND';
+ if(tick<noticeUntil)return notice;
+ if(tick<strike.markedUntil)return 'SPOTTED • LEAVE THE BEAM';
+ const grid=strike.power.hp?'LIGHTS LIVE':'BLACKOUT';
+ return tick>=heartlandStop-170?`${grid} • BOMB THE WORKS`:`${grid} • WORKSHOPS ${strike.sheds.filter(s=>!s.hp).length}/2`;
+}
+function heartlandPrompt(){
+ if(tick<160)return '06 / INDUSTRIAL HEARTLAND';
+ if(strike.power.hp&&strike.power.y>35&&strike.power.y<200)return 'BOMB THE POWER STATION';
+ if(tick>=heartlandStop&&tick<heartlandStop+210)return 'AIRCRAFT WORKS • BOMBS / ROCKETS';
+ return '';
+}
+function heartlandTerrain(){
+ const drift=Math.min(tick,heartlandStop)/2;
+ rect(0,0,240,360,'#323f46');
+ for(let y=drift%120-120;y<360;y+=120){
+  for(const x of [3,172]){
+   rect(x,y+3,64,101,'#4e5048');rect(x+3,y+5,58,18,'#596062');
+   for(let j=0;j<4;j++){
+    const w=12+(j%2)*2,h=25+j*4,l=x+4+j*14;
+    rect(l+3,y+36,w,h,'#343334');rect(l,y+32,w,h,'#645148');
+    rect(l,y+37,w,2,'#94735e');rect(l+2,y+49,3,7,'#ad8b56');
+   }
+  }
+  rect(0,y+106,240,8,'#626057');
+  for(let x=0;x<240;x+=16)rect(x,y+110,7,1,'#92846b');
+ }
+ for(const x of [82,152]){
+  rect(x-5,0,11,360,'#282e33');
+  for(let y=drift%8-8;y<360;y+=8)rect(x-5,y,11,2,'#62594e');
+  rect(x-3,0,1,360,'#9b9883');rect(x+3,0,1,360,'#9b9883');
+ }
+}
+function heartlandFinale(t){
+ const s=strike.works;
+ if(t===18||t===43||t===72){const x=s.x+(t===18?-24:t===43?26:0);burst(x,s.y,t===72?93:48);fx(t===72?'heavy':'blast',x)}
+}
+function drawPowerYard(s){
+ const {x,y,hp}=s;
+ const {halfWidth:w,halfHeight:h}=powerYard;
+ rect(x-w-2,y-h-1,2*w+4,2*h+3,'#171f26');rect(x-w,y-h+1,2*w,2*h-1,hp?'#59564d':'#3e393a');
+ for(const side of [-1,1]){
+  rect(x-30,y+side*15,60,1,'#a4a69b');
+  for(let dx=-29;dx<=29;dx+=8)rect(x+dx,y+side*15-2,1,5,'#c7c6ab');
+ }
+ if(!hp){rect(x-20,y-8,42,18,'#29282d');return}
+ // Bus bars and three ribbed transformers inside a fenced yard.
+ rect(x-23,y-10,46,2,'#d0b988');
+ for(const d of [-17,0,17]){
+  rect(x+d-6,y-8,13,17,ink);rect(x+d-4,y-6,9,13,'#a4773c');
+  rect(x+d-2,y-13,5,7,'#e1d2aa');
+  for(let i=0;i<3;i++)rect(x+d-4,y-4+4*i,9,1,'#ffd978');
+ }
+ for(let i=0;i<6;i++)rect(x-18+i*6,y+12,3,3,i%2?ink:'#ffc247');
+ // A lightning pictogram, rather than a floating name, marks the power yard.
+ rect(x-8,y-29,16,13,ink);
+ c.beginPath();c.moveTo(x+2,y-28);c.lineTo(x-5,y-21);c.lineTo(x-1,y-21);
+ c.lineTo(x-2,y-17);c.lineTo(x+5,y-24);c.lineTo(x+1,y-24);c.closePath();
+ c.fillStyle='#ffc247';c.fill();
+}
+function drawSearchlight(m,lit){
+ const {x,y}=m;
+ rect(x-9,y+3,18,8,'#232a30');rect(x-8,y+5,16,3,'#657780');
+ puff(x,y,9,ink);puff(x,y,7,'#87d2e2');puff(x,y,5,lit?'#e1faff':'#465761');
+ rect(x-2,y-2,5,4,lit?cream:'#465761');
+}
+function drawHeartland(){
+ const mounts=heartlandMounts();
+ for(const beam of heartlandBeams(mounts)){
+  c.beginPath();c.moveTo(beam.x,beam.y);c.lineTo(beam.to-25,beam.endY);c.lineTo(beam.to+25,beam.endY);c.closePath();
+  c.fillStyle=tick<strike.markedUntil?'#ffd59366':'#cceeff54';c.fill();
+ }
+ for(const m of mounts)drawSearchlight(m,strike.power.hp&&!finishing);
+ for(const s of strike.sites){
+  const {x,y,kind}=s;if(y<-26||y>385)continue;
+  const w=kind==='works'?72:kind==='gun'?24:40,h=kind==='works'?33:kind==='gun'?16:26;
+  if(kind==='power')drawPowerYard(s);
+  else{rect(x-w/2+4,y-h/2+5,w,h,'#22282c');rect(x-w/2,y-h/2,w,h,s.hp?'#856454':'#363239')}
+  if(s.hp){
+   if(kind==='gun'){
+    rect(x-8,y-5,16,10,'#4e5e56');rect(x-2,y-1,4,12,ink);rect(x+6,y-5,4,3,gold);
+   }else if(kind!=='power'){
+    for(let d=-w/2+4;d<w/2-2;d+=12){rect(x+d,y-h/2+2,9,h-7,'#597881');rect(x+d,y-2,9,2,'#9bbdc0')}
+    rect(x-w/2+4,y+h/2-5,w-8,3,'#b78353');
+   }
+   for(const d of [-1,1])rect(x+d*(kind==='power'?34:w/2+3),y-6,1,12,gold);
+   if(strike.target===s){rect(x-15,y-h/2-8,30,4,ink);rect(x-14,y-h/2-7,28*strike.lock/lockTime,2,'#6fffd4')}
+  }else{
+   const age=tick-s.deadAt;
+   for(let i=0;i<5;i++){
+    const a=(age+i*9)%53;
+    puff(x+sin(i*4)*w*.36+a*.3,y-a*.62,4+a*.19,'#26262cb5');
+    if(age<105||s===strike.works)puff(x+(i-2)*w*.16,y-3-sin(age*.23+i)*5,3+i%3,'#ff742d');
+   }
+   if(s===strike.works&&finishing.age<73){
+    const t=finishing.age;
+    for(let i=0;i<14;i++){const u=(t+i*7)%29;rect(x+sin(i*13)*u*1.6,y-u*.86+i%4*3,2,2,i%3?gold:cream)}
+   }
+  }
+ }
+ const s=strike.works;
+ if(s.y>25&&s.hp){rect(46,31,148,6,ink);rect(48,33,144*s.hp/s.max,2,'#ff7548')}
+ drawRockets();
+}
+</script>
+<script>'use strict';
 // Stable route IDs, not level arithmetic. Coordinates are local to the Channel sheet.
 const routes={
  dover:{stage:1,name:'Dover',x:30,y:22,next:['sea']},
- sea:{stage:2,name:'Sea Lion',x:54,y:45,next:['france']},
+ sea:{stage:2,name:'Sea Lion',x:41,y:51,next:['france']},
  france:{stage:3,name:'France',x:31,y:82,next:['harbor']},
- harbor:{stage:4,name:'Harbor',x:81,y:69,next:[]}
+ harbor:{stage:4,name:'Harbor',x:79,y:70,next:['lowlands']},
+ lowlands:{stage:5,name:'Lowlands',x:79,y:35,next:['heartland']},
+ heartland:{stage:6,name:'Heartland',x:61,y:16,next:[]}
 };
 let trail=[],activeRoute=null;
 function choices(path){return path.length?routes[path.at(-1).id].next:['dover']}
@@ -688,6 +1150,12 @@ function hideChart(){
  $('chart').hidden=true;document.querySelector('main').classList.remove('mapping');
 }
 const ordersByRoute={
+ heartland:{title:'Industrial Heartland',call:'rails0',kit:'Wing cannons · Rockets · Bombs',
+  advice:'Bomb the amber power station to knock out the searchlights, or hit the workshops for points. Only the aircraft works is required.',
+  icon:'M3 32V20H12V5H19V20L30 14V21L40 14V21L51 14V32ZM2 35H61V38H2Z'},
+ lowlands:{title:'The Lowlands',call:'rails0',kit:'Wing cannons · Rockets · Bombs',
+  advice:'Bomb three bridges before the trains cross. Every delivery adds a gun car. Strafe the trucks and track the engine with rockets.',
+  icon:'M2 32H62V35H2ZM4 29V17H20V29ZM23 29V10H34V17H48V9H55V17H58L62 29ZM26 13V17H31V13Z'},
  harbor:{title:'Iron Harbor',call:'guns',kit:'Wing cannons · Rockets · Bombs',
   advice:'Bomb red fuel tanks to blast nearby guns. Hold steady for two rocket volleys to strip the armor, then bomb the deck.',
   icon:'M3 25H11V12H15V8H20V12H29V16H15V25H24V22H30V16H35V9H37V16H42V22H53V25H62L55 34H10ZM2 36H62V38H2Z'},
@@ -740,6 +1208,8 @@ function advanceRoute(){
 }
 function returnHome(){
  if(confirmRestart){restartPrompt(false);return}
+ if(activeRoute&&banked!==null)trail=winningPath();
+ activeRoute=null;banked=null;
  hideChart();
  checkpoint=0;reset(defaultLevel);refreshPicker();
  $('menu').className='intro';$('label').textContent='★ CHANNEL • 1940 ★';
@@ -760,6 +1230,7 @@ const legTicks=1800,raid=3*legTicks;
 function leg(){return Math.min(2,Math.floor(tick/legTicks))}
 function legBanner(){
  const names=[[],['CHANNEL PATROL','BOMBER ESCORTS','KENT'],['FIRST LANDINGS','ESCORT SCREEN','FINAL CONVOY'],['COASTAL GUNS','SUPPLY ROAD','AIRFIELD APPROACH'],['BREAKWATER','FUEL WHARF','DRY DOCK']];
+ names[5]=['CANAL CROSSING','GUN RUNNERS','RAIL JUNCTION'];
  return `${leg()+1}/3 • ${names[level][leg()]}`;
 }
 function repairHull(){
@@ -783,6 +1254,8 @@ function wingStatus(){
  return sector();
 }
 function sector(){
+ if(level===6)return heartlandStatus();
+ if(level===5)return railStatus();
  if(level===4)return harborStatus();
  if(level===3)return franceStatus();
  if(level===2&&mode==='play'&&!pilot.crash&&!finishing){
@@ -874,6 +1347,8 @@ function shipWake(w,l,strength,barge=false){
  c.restore();
 }
 function landscape(){
+ if(level===6&&mode!=='title'){heartlandTerrain();return}
+ if(level===5&&mode!=='title'){railTerrain();return}
  if(level===4&&mode!=='title'){harborTerrain();return}
  if(level===3&&mode!=='title'){franceTerrain();return}
  if(level>=2){
@@ -1049,6 +1524,16 @@ function changeScore(key,loop=true){
 }
 function soundtrack(){
  if(!scoreBus||pilot.crash||finishing)return;
+ if(level===6){
+  changeScore(tick>=heartlandStop-300?'battle':tick>=1800?'intercept':'ridge');
+  if(tick===22||pendingCall)broadcast(tick===22?'rails0':undefined);
+  return;
+ }
+ if(level===5){
+  changeScore(tick>=railStop-300?'battle':leg()?'intercept':'ridge');
+  if(tick===22||pendingCall)broadcast(tick===22?'rails0':undefined);
+  return;
+ }
  if(level===4){
   changeScore(tick>=dockStop-300?'battle':leg()?'intercept':'channel');
   const call=tick===22?'guns':tick===dockStop-160?'rails0':null;
@@ -1209,7 +1694,7 @@ let convoy;
 function overrun(){return convoy.beached>=landingLimit}
 let wrecks=[],finishing=false;
 // Store independent maxima, never a sum of stars from different attempts.
-const limits=[0,3,4,5,5],memoryBests={};
+const limits=[0,3,4,5,5,5,4],memoryBests={};
 const lastStage=limits.length-1;
 let banked=null,sortie;
 function bestFor(stage){
@@ -1245,7 +1730,7 @@ function reset(stage=1){
  convoy={sunk:0,landed:0,stopped:0,beached:0,held:0,sankDestroyer:false};
  pilot={x:120,y:284,hp:3,bank:0,brass:[],fireAge:4,mounts:[],smoke:[],crash:0,nextCough:0};
  pilot.cannons=stage>=3;
- strike=stage===4?newHarbor():stage===3?newRaid():null;
+ strike=stage===6?newHeartland():stage===5?newRail():stage===4?newHarbor():stage===3?newRaid():null;
  if(stage===1)checkpoint=0;
  shots=[];foes=[];flak=[];sparks=[];bombs=3;score=checkpoint;tick=guard=flash=0;scroll=0;
  if(motor){motorGain.gain.cancelScheduledValues(audio.currentTime);motorGain.gain.setTargetAtTime(.14,audio.currentTime,.03);motor.playbackRate.setTargetAtTime(.91,audio.currentTime,.06)}
@@ -1255,9 +1740,9 @@ function state(next){mode=next;keys={};drag=null;$('menu').hidden=next==='play';
  $('awards').hidden=next==='pause';
  $('replay').hidden=next!=='won';$('continueRun').hidden=next!=='lost'||banked===null;
  $('continueRun').textContent=level===lastStage?'New run':'Continue';
- const titles=['','DOVER','SEA LION','FRENCH COAST','IRON HARBOR'];
+ const titles=['','DOVER','SEA LION','FRENCH COAST','IRON HARBOR','THE LOWLANDS','INDUSTRIAL HEARTLAND'];
  $('menu').className='';$('label').textContent=titles[level]+' • 1940';
- document.querySelector('h1').textContent={pause:'PAUSED',lost:'SHOT DOWN',won:['','DOVER CLEAR','COAST HELD','BASE DOWN','PORT CLEAR'][level]}[next];
+ document.querySelector('h1').textContent={pause:'PAUSED',lost:'SHOT DOWN',won:['','DOVER CLEAR','COAST HELD','BASE DOWN','PORT CLEAR','RAIL CUT','WORKS DOWN'][level]}[next];
  $('brief').textContent='Score '+score+'  /  '+sector();$('go').textContent=next==='pause'?'Resume':advance?'Mission '+(level+1):next==='won'?'New run':'Retry';
  if(level===2){
   if(overrun())document.querySelector('h1').textContent='COAST LOST';
@@ -1270,6 +1755,8 @@ function state(next){mode=next;keys={};drag=null;$('menu').hidden=next==='play';
  }
 }
 function objectives(){
+ if(level===6)return heartlandGoals();
+ if(level===5)return railGoals();
  if(level===4)return harborGoals();
  if(level===1)return [
   ['Clear a full flight',pilot.clearedFlight],
@@ -1644,7 +2131,7 @@ function navy(){
  }
 }
 function sight(){
- const p=drop||aimPoint(),ready=!drop&&bombs&&(level===4?dockTarget(p,fallTime):level===3?groundTarget(p,fallTime):bombTarget(p,fallTime));
+ const p=drop||aimPoint(),ready=!drop&&bombs&&(level===6?heartlandTarget(p,fallTime):level===5?railTarget(p,fallTime):level===4?dockTarget(p,fallTime):level===3?groundTarget(p,fallTime):bombTarget(p,fallTime));
  const color=drop?cream:ready?gold:'#d5eded';
  rect(p.x-1,p.y-1,3,3,ink);rect(p.x,p.y,1,1,color);
  if(ready)ring(p.x,p.y,8,gold);
@@ -1706,6 +2193,8 @@ function outroStep(){
  const f=finishing,t=++f.age;
  if(level===3)franceFinale();
  if(level===4)harborFinale(t);
+ if(level===5)railFinale(t);
+ if(level===6)heartlandFinale(t);
  if(level===1&&t<=72){
   f.x+=(120-f.x)*.009;f.y+=.36+t*.012;
   if(t===18||t===41||t===72){
@@ -1795,7 +2284,9 @@ function step(){tick++;scroll+=.5;if(guard)guard--;if(flash)flash--;
  }
  const phase=Math.min(2,Math.floor((tick-1)/legTicks));
  const interval=[180,150,120][phase];
- if(level===4){harborStep();if(finishing)return}
+ if(level===6){heartlandStep();if(finishing)return}
+ else if(level===5){railStep();if(finishing)return}
+ else if(level===4){harborStep();if(finishing)return}
  else if(level===3){franceStep();if(finishing)return}
  else if(level===2){
   navalStep();
@@ -1844,6 +2335,7 @@ function step(){tick++;scroll+=.5;if(guard)guard--;if(flash)flash--;
   if(q.shell&&(q.age=(q.age||0)+1)===16)q.vx=0;
   const air=foes.find(e=>e.hp>0&&Math.abs(q.x-e.x)<(e.boss?29:11)&&Math.abs(q.y-e.y)<(e.boss?17:9));
   if(air){hit(air,q.shell?2:1);q.y=-100;continue}
+  if(level===5&&q.shell&&railShell(q)){q.y=-100;continue}
   const hull=fleet.find(s=>q.y>25&&onDeck(s,q));
   if(hull){
    if(hull.armored){
@@ -1888,10 +2380,12 @@ function step(){tick++;scroll+=.5;if(guard)guard--;if(flash)flash--;
 function draw(){landscape();
  const drift=Math.floor(scroll*1.45)%720;
  c.drawImage(mist,0,drift);c.drawImage(mist,0,drift-720);
- if(mode==='title'){for(let x of [70,170]){rect(x,194,2,70,'#c0ffff32');rect(x+3,194,1,58,'#c0ffff22')}plane(120,188+sin(clock*.04)*2,2.7);return}
+ if(mode==='title'){for(let x of [70,170]){rect(x,176,2,70,'#c0ffff32');rect(x+3,176,1,58,'#c0ffff22')}plane(120,168+sin(clock*.04)*2,1.9);return}
  if(level===2)navy();
  if(level===3)drawStrike();
  if(level===4)drawHarbor();
+ if(level===5)drawRail();
+ if(level===6)drawHeartland();
  if(finishing)drawOutro();
  for(let q of shots){
   if(q.shell){rect(q.x-2,q.y,5,10,ink);rect(q.x-1,q.y+4,3,10,'#ff982e');rect(q.x-1,q.y,3,7,cream)}
@@ -1904,10 +2398,10 @@ function draw(){landscape();
  for(let q of sparks)rect(q.x,q.y,Math.ceil(q.life/6),Math.ceil(q.life/6),q.life>14?cream:q.life>8?gold:'#ee4827');if(flash)rect(0,0,240,360,`rgba(255,244,198,${flash/22})`);
  $('points').textContent=String(score).padStart(6,'0');$('hull').textContent='◆'.repeat(pilot.hp)+'◇'.repeat(3-pilot.hp);$('bomb').textContent='BOMB × '+bombs;
  const patrol=level===2&&mode==='play'&&tick<raid;
- $('signal').textContent=level>=3&&mode==='play'&&!pilot.crash&&!finishing?(level===4?harborPrompt():strikePrompt()):patrol&&!pilot.crash&&(tick<240||tick<noticeUntil||crates.length||tick>=1740&&tick<1920)?sector():'';
- if(mode==='play'&&!pilot.crash&&!finishing&&tick<raid&&tick%legTicks<155&&(level===1||tick>=legTicks))$('signal').textContent=legBanner();
+ $('signal').textContent=level>=3&&mode==='play'&&!pilot.crash&&!finishing?(level===6?heartlandPrompt():level===5?railPrompt():level===4?harborPrompt():strikePrompt()):patrol&&!pilot.crash&&(tick<240||tick<noticeUntil||crates.length||tick>=1740&&tick<1920)?sector():'';
+ if(level<6&&mode==='play'&&!pilot.crash&&!finishing&&tick<raid&&tick%legTicks<155&&(level===1||tick>=legTicks))$('signal').textContent=legBanner();
  if(mode==='play'&&!pilot.crash&&!finishing){
-  const end=level===4?dockStop:level===3?runwayStop:raid;
+  const end=level===6?heartlandStop:level===5?railStop:level===4?dockStop:level===3?runwayStop:raid;
   rect(0,27,240,2,ink);rect(0,27,Math.min(240,240*tick/end),2,gold);
   for(const at of [legTicks,legTicks*2])rect(240*at/end,26,1,4,cream);
  }
@@ -1919,33 +2413,33 @@ $('go').onclick=()=>start();$('sound').onclick=()=>{muted=!muted;mix();saveAudio
 function pause(){if(mode==='play')state('pause');else if(mode==='pause')start()}$('pause').onclick=pause;
 document.addEventListener('click',e=>e.target.closest('button')?.blur());
 window.onkeydown=e=>{if(e.target instanceof HTMLButtonElement&&(e.code==='Space'||e.code==='Enter'))return;if(!/^(Arrow(Left|Right|Up|Down)|Key[WASDP]|Space|Enter|Escape)$/.test(e.code))return;e.preventDefault();if(e.repeat)return;keys[e.code]=1;if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='Enter')start();if(e.code==='Space'){if(mode==='play')bomb();else start()}};window.onkeyup=e=>delete keys[e.code];window.onblur=()=>{if(mode==='play')pause()};
-const pad=document.createElement('div');pad.id='pad';pad.textContent='✥  DRAG TO FLY';$('bomb').before(pad);
 const mobile=matchMedia('(pointer:coarse),(max-width:540px)');
 const keyboardHint=$('hint').innerHTML;
 function labels(){
  channels.hidden=mode!=='pause';
+ $('missionPicker').hidden=mode==='title'||mode==='map';
  if(finishing||pilot.crash)$('bomb').disabled=true;
  mix();
- if(level===4||level===3&&mode==='won')$('hint').innerHTML='Bomb fuel to blast nearby guns<br>Hold aim to strip armor with rockets';
+ if(level===6)$('hint').innerHTML='Cut power to the searchlights<br>Bomb the aircraft works';
+ else if(level===5||level===4&&mode==='won')$('hint').innerHTML='Bomb bridges before trains cross<br>Track the engine for rockets';
+ else if(level===4||level===3&&mode==='won')$('hint').innerHTML='Bomb fuel to blast nearby guns<br>Hold aim to strip armor with rockets';
  else if(level===3||level===2&&mode==='won')$('hint').innerHTML=(strike?.armed?'Hold your line to fire rockets':'Bomb two batteries · Catch the crate')+'<br>Silence radar · Destroy the bunker';
  else if(level===2||mode==='won')$('hint').innerHTML=`3 convoys · 3 landings in one ends the run<br>${mobile.matches?'Tap BOMB':'Space'} on gold · Bomb destroyers`;
- else $('hint').innerHTML=mobile.matches?'Drag on the pad or battlefield<br>Auto-fire · Tap BOMB to clear flak':keyboardHint;
+ else $('hint').innerHTML=mobile.matches?'Drag on the battlefield<br>Auto-fire · Tap BOMB to clear flak':keyboardHint;
  $('pause').textContent=(mobile.matches?'':'P · ')+(mode==='pause'?'RESUME':'PAUSE');
 }
 mobile.onchange=labels;
-for(const surface of [canvas,pad]){
- surface.onpointerdown=e=>{if(mode!=='play'||drag)return;surface.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:pilot.x,y:pilot.y,px:e.clientX,py:e.clientY}};
- surface.onpointermove=e=>{if(drag?.id!==e.pointerId)return;const ratio=surface===pad?3:240/canvas.clientWidth;drag.x=clamp(drag.x+(e.clientX-drag.px)*ratio,16,224);drag.y=clamp(drag.y+(e.clientY-drag.py)*ratio,42,320);drag.px=e.clientX;drag.py=e.clientY};
- surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
-}
+canvas.onpointerdown=e=>{if(mode!=='play'||drag)return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:pilot.x,y:pilot.y,px:e.clientX,py:e.clientY}};
+canvas.onpointermove=e=>{if(drag?.id!==e.pointerId)return;const ratio=canvas.width/canvas.clientWidth;drag.x=clamp(drag.x+(e.clientX-drag.px)*ratio,16,224);drag.y=clamp(drag.y+(e.clientY-drag.py)*ratio,42,320);drag.px=e.clientX;drag.py=e.clientY};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
 let bombPointerType;
 $('bomb').onpointerdown=e=>{bombPointerType=e.pointerType;if(bombPointerType==='touch'){e.preventDefault();bomb()}};
 $('bomb').onclick=e=>{if(e.detail===0||(e.pointerType||bombPointerType)!=='touch')bomb()};
 document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};
-const defaultLevel=location.search==='?harbor'?4:location.search==='?france'?3:location.search==='?fleet'?2:1;
+const defaultLevel=location.search==='?heartland'?6:location.search==='?lowlands'?5:location.search==='?harbor'?4:location.search==='?france'?3:location.search==='?fleet'?2:1;
 restoreCampaign();$('newCampaign').onclick=newCampaign;
 reset(defaultLevel);
-$('campaign').onclick=openChart;$('home').onclick=returnHome;
+$('campaign').onclick=openChart;$('home').onclick=$('missionPicker').onclick=returnHome;
 window.addEventListener('keydown',e=>{
  if(mode!=='map'||e.repeat)return;
  if(e.key==='Escape')$('orders').hidden?returnHome():closeOrders();
